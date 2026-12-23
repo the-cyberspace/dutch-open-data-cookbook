@@ -3,7 +3,7 @@
 The Atlas Leefomgeving shows maps about health and the living environment. Many of its layers are available as WFS from RIVM, with figures per neighbourhood and municipality (noise annoyance, satisfaction with green space, windturbines, drinking water taps ...).
 
 | | |
-|---|---|
+| --- | --- |
 | Endpoint | `https://data.rivm.nl/geo/alo/wfs` (WFS 2.0, `outputFormat=application/json`) |
 | Key | none |
 | Licence | per layer; the Atlas layers in the Nationaal Georegister are Public Domain Mark 1.0 or CC0 1.0. Check the metadata of the layer you use. |

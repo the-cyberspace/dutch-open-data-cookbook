@@ -3,7 +3,7 @@
 Luchtmeetnet is the joint air quality network of RIVM, GGD Amsterdam, DCMR and the provinces. The open API gives measured values per station and modelled values (including the air quality index LKI) for any location.
 
 | | |
-|---|---|
+| --- | --- |
 | Endpoint | `https://api.luchtmeetnet.nl/open_api/` (`/concentrations`, `/stations`, `/components`) |
 | Key | none |
 | Licence | The API documentation does not state a licence. RIVM publishes the same hourly measurements as a dataset under CC BY 4.0 on data.overheid.nl ("Meetwaarden Landelijk Meetnet Luchtkwaliteit"), so credit "Luchtmeetnet / RIVM". |

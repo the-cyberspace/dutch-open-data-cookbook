@@ -3,7 +3,7 @@
 Statistics Netherlands (CBS) publishes its tables through an OData API. The yearly "Kerncijfers wijken en buurten" table has population, housing, energy and income figures per neighbourhood.
 
 | | |
-|---|---|
+| --- | --- |
 | Endpoint | `https://opendata.cbs.nl/ODataApi/odata/<table>/TypedDataSet` |
 | Key | none |
 | Licence | CC BY 4.0, credit "CBS" (cbs.nl copyright page) |

@@ -3,7 +3,7 @@
 The KNMI Data Platform serves almost all KNMI datasets as files (NetCDF, HDF5, text) through one Open Data API.
 
 | | |
-|---|---|
+| --- | --- |
 | Endpoint | `https://api.dataplatform.knmi.nl/open-data/v1/datasets/<dataset>/versions/<version>/files` |
 | Key | yes: a free personal key, or the public anonymous key listed on developer.dataplatform.knmi.nl (valid until a fixed date, then replaced) |
 | Licence | CC BY 4.0 for the open datasets (shown on each dataset page) |

@@ -3,7 +3,7 @@
 Many water boards show their measurements on public ArcGIS dashboards. The layers behind them often answer standard ArcGIS REST queries (`…/FeatureServer/0/query?where=1=1&outFields=*&f=json`).
 
 | | |
-|---|---|
+| --- | --- |
 | Endpoint | differs per water board; look for the "Weer en water" or "Waterstanden" dashboard and open the layer URL |
 | Key | usually none |
 | Licence | **often not stated.** Without a licence the data is not open data, even if the layer is public. |

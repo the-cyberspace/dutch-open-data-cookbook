@@ -3,7 +3,7 @@
 Rijkswaterstaat publishes measurements and forecasts of the main rivers, lakes and the coast through the water web services (DDAPI20).
 
 | | |
-|---|---|
+| --- | --- |
 | Endpoints | `https://ddapi20-waterwebservices.rijkswaterstaat.nl/ONLINEWAARNEMINGENSERVICES/OphalenLaatsteWaarnemingen` (latest) · `…/OphalenWaarnemingen` (series) · `…/METADATASERVICES/OphalenCatalogus` (locations and quantities) |
 | Key | none |
 | Licence | CC0 1.0 (Rijkswaterstaat water datasets in the Nationaal Georegister, for example the Landelijk zoet en zoutwatermeetnet) |

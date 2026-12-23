@@ -3,7 +3,7 @@
 The Basisregistratie Ondergrond (BRO) holds all groundwater monitoring wells and their measurements.
 
 | | |
-|---|---|
+| --- | --- |
 | Endpoint | `https://publiek.broservices.nl/gm/gld/v1/seriesAsCsv/<GLD id>` (series as CSV) · well search via the PDOK OGC API `tno/bro-grondwatermonitoring-in-samenhang-karakteristieken` |
 | Key | none |
 | Licence | CC0 1.0 (BRO Grondwaterstandonderzoek in the Nationaal Georegister) |

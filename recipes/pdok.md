@@ -3,7 +3,7 @@
 PDOK publishes the Dutch base registers (BAG, BRT, BRK, CBS boundaries and many more) as open APIs.
 
 | | |
-|---|---|
+| --- | --- |
 | Endpoints | BAG OGC API `https://api.pdok.nl/kadaster/bag/ogc/v2` · Locatieserver `https://api.pdok.nl/bzk/locatieserver/search/v3_1/` · catalogue `https://api.pdok.nl/index.json` |
 | Key | none |
 | Licence | BAG: Public Domain Mark 1.0 (link `rel=license` on the API landing page). The newer Location API: CC BY 4.0. Check the landing page of each API you use, `?f=json` lists the licence link. |

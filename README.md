@@ -13,7 +13,7 @@ Every example reads your location from `zone.home`, so no address or coordinates
 ## What's inside
 
 | Recipe | Source | What you get | Licence |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | [PDOK](recipes/pdok.md) | Kadaster / PDOK | construction year of your building, neighbourhood code | Public Domain Mark / CC BY 4.0 |
 | [Luchtmeetnet](recipes/luchtmeetnet.md) | RIVM and partners | air quality index for your location | CC BY 4.0 (RIVM dataset) |
 | [KNMI](recipes/knmi.md) | KNMI Data Platform | weather observation files, freshness check | CC BY 4.0 |

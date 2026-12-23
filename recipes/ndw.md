@@ -3,7 +3,7 @@
 The Nationaal Dataportaal Wegverkeer (NDW) publishes live traffic data, roadworks, closures, bridge openings and charging points as files.
 
 | | |
-|---|---|
+| --- | --- |
 | Endpoint | `https://opendata.ndw.nu/` (files such as `planningsfeed_brugopeningen.xml.gz`, `trafficspeed.xml.gz`, `charging_point_locations.geojson.gz`) |
 | Key | none |
 | Licence | NDW offers the data as open data for free reuse; NDW gives no guarantee on availability and use is at your own risk. The exact licence text for each file is in NDW's documentation (docs.ndw.nu). |
