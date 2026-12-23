@@ -1,0 +1,41 @@
+# PDOK: BAG building (construction year) and the neighbourhood code of your home location
+# Recipe: recipes/pdok.md
+# PDOK asks for a Referer header; it has no rate limit, but this data changes yearly, so poll once a day.
+pdok_cookbook:
+  rest:
+    # BAG OGC API: the building ('pand') whose bounding box contains the home location
+    - resource_template: >-
+        {% set lat = state_attr('zone.home', 'latitude') | float %}
+        {% set lon = state_attr('zone.home', 'longitude') | float %}
+        https://api.pdok.nl/kadaster/bag/ogc/v2/collections/pand/items?bbox={{ lon - 0.0001 }},{{ lat - 0.0001 }},{{ lon + 0.0001 }},{{ lat + 0.0001 }}&limit=1&f=json
+      headers:
+        Referer: https://www.home-assistant.io/
+      scan_interval: 86400
+      sensor:
+        - name: "Bouwjaar woning"
+          unique_id: cookbook_house_build_year
+          icon: mdi:home-clock
+          availability: "{{ value_json is defined and (value_json.features | default([]) | count) > 0 }}"
+          value_template: "{{ value_json.features[0].properties.bouwjaar }}"
+          json_attributes_path: "$.features[0].properties"
+          json_attributes:
+            - status
+            - aantal_verblijfsobjecten
+
+    # Locatieserver reverse geocoding: neighbourhood code, used by the CBS and RIVM recipes
+    - resource_template: >-
+        https://api.pdok.nl/bzk/locatieserver/search/v3_1/reverse?lat={{ state_attr('zone.home', 'latitude') }}&lon={{ state_attr('zone.home', 'longitude') }}&rows=1&type=adres&fl=buurtcode,buurtnaam,wijkcode,gemeentecode
+      headers:
+        Referer: https://www.home-assistant.io/
+      scan_interval: 86400
+      sensor:
+        - name: "Buurtcode"
+          unique_id: cookbook_neighbourhood_code
+          icon: mdi:map-marker-radius
+          availability: "{{ value_json is defined and value_json.response.numFound | default(0) > 0 }}"
+          value_template: "{{ value_json.response.docs[0].buurtcode }}"
+          json_attributes_path: "$.response.docs[0]"
+          json_attributes:
+            - buurtnaam
+            - wijkcode
+            - gemeentecode

@@ -1,0 +1,60 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+  schedule:
+    - cron: "23 6 * * 1"   # weekly: check that every source still answers
+
+permissions:
+  contents: read
+
+jobs:
+  yamllint:
+    name: YAML lint
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: pip install yamllint && yamllint -s .
+
+  markdown:
+    name: Markdown lint
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: DavidAnson/markdownlint-cli2-action@v20
+        with:
+          globs: "**/*.md"
+
+  check-config:
+    name: Home Assistant check_config
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Build a test configuration with all example packages
+        run: |
+          mkdir -p cfg/packages cfg/scripts
+          cp examples/packages/*.yaml cfg/packages/
+          cp examples/scripts/*.py cfg/scripts/
+          printf 'homeassistant:\n  packages: !include_dir_named packages\n' > cfg/configuration.yaml
+          printf 'knmi_api_key: "test"\ncookbook_open_data_webhook: "test"\n' > cfg/secrets.yaml
+      - name: check_config
+        shell: bash
+        run: |
+          docker run --rm -v "$PWD/cfg:/config" ghcr.io/home-assistant/home-assistant:stable \
+            python -m homeassistant --script check_config --config /config
+
+  live:
+    name: Live sources
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+      - run: pip install pyyaml jinja2
+      - run: python3 tools/check_examples.py
+        env:
+          KNMI_API_KEY: ${{ secrets.KNMI_API_KEY }}

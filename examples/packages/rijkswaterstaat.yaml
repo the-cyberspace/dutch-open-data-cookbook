@@ -1,0 +1,35 @@
+# Rijkswaterstaat (DDAPI20 water web services): latest river water level
+# Recipe: recipes/rijkswaterstaat.md
+# Example location: Hoek van Holland (tide gauge). Find other codes with OphalenCatalogus (see the recipe).
+rijkswaterstaat_cookbook:
+  rest:
+    - resource: https://ddapi20-waterwebservices.rijkswaterstaat.nl/ONLINEWAARNEMINGENSERVICES/OphalenLaatsteWaarnemingen
+      method: POST
+      headers:
+        Content-Type: application/json
+      payload: >-
+        {"LocatieLijst":[{"Code":"hoekvanholland"}],
+         "AquoPlusWaarnemingMetadataLijst":[{"AquoMetadata":{"Compartiment":{"Code":"OW"},"Grootheid":{"Code":"WATHTE"}}}]}
+      scan_interval: 900
+      sensor:
+        - name: "Waterstand Hoek van Holland"
+          unique_id: cookbook_water_level_hoek_van_holland
+          unit_of_measurement: "cm"
+          device_class: distance
+          state_class: measurement
+          icon: mdi:waves
+          # The answer holds many series, including historic extremes: pick the newest NAP measurement
+          # and skip the 'no value' marker 999999999
+          availability: "{{ value_json is defined and value_json.Succesvol | default(false) }}"
+          value_template: >-
+            {% set ns = namespace(t='', v=none) %}
+            {% for w in value_json.WaarnemingenLijst
+                 if (w.AquoMetadata.Hoedanigheid | default({})).Code | default('NAP') == 'NAP' %}
+              {% for m in w.MetingenLijst
+                   if m.Meetwaarde.Waarde_Numeriek is number and m.Meetwaarde.Waarde_Numeriek < 900000000
+                   and as_timestamp(m.Tijdstip) > as_timestamp(ns.t, 0) %}
+                {% set ns.t = m.Tijdstip %}
+                {% set ns.v = m.Meetwaarde.Waarde_Numeriek %}
+              {% endfor %}
+            {% endfor %}
+            {{ ns.v }}

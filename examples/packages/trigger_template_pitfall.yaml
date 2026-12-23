@@ -1,0 +1,24 @@
+# Pitfall demo: a trigger-based template sensor that keeps its last good value
+# Recipe: PITFALLS.md, sections 'Restore after restart' and 'Keep the last good value'
+# Pattern: the open-data script posts JSON to a webhook; a failed fetch must not wipe the sensor.
+template:
+  - trigger:
+      - trigger: webhook
+        webhook_id: !secret cookbook_open_data_webhook
+        allowed_methods:
+          - POST
+        local_only: true
+    sensor:
+      - name: "Grondwaterstand (webhook)"
+        unique_id: cookbook_groundwater_level_webhook
+        unit_of_measurement: "m"
+        icon: mdi:water-well
+        # A numeric sensor that falls back to 'unknown' once stays unknown on every later
+        # render if you write 'else this.state'. Only reuse this.state when it is a number.
+        state: >-
+          {% set v = trigger.json.level | default(none) %}
+          {% if v is number %}{{ v }}
+          {% else %}{{ this.state if this.state | is_number else none }}{% endif %}
+        # Small attributes only: the recorder drops attribute sets above 16 KB
+        attributes:
+          measured: "{{ trigger.json.measured | default(this.attributes.measured | default(none)) }}"

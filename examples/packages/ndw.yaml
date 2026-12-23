@@ -1,0 +1,20 @@
+# NDW: bridge openings near your home, filtered OUTSIDE the recorder by a small script
+# Recipe: recipes/ndw.md
+# Copy examples/scripts/ndw_bridge_openings.py to /config/scripts/ first.
+ndw_cookbook:
+  command_line:
+    - sensor:
+        name: "Brugopeningen in de buurt"
+        unique_id: cookbook_bridge_openings_nearby
+        icon: mdi:bridge
+        command: >-
+          python3 /config/scripts/ndw_bridge_openings.py
+          --lat {{ state_attr('zone.home', 'latitude') }}
+          --lon {{ state_attr('zone.home', 'longitude') }}
+          --radius-km 5 --max 5
+        # The feed is updated about every minute but plans hours ahead: 15 minutes is plenty
+        scan_interval: 900
+        command_timeout: 60
+        value_template: "{{ value_json.count }}"
+        json_attributes:
+          - next
