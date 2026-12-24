@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Fetch every REST example with a public test location and render its templates.
+"""Fetch every REST and command_line example with a public test location and render its templates.
 
 Not Home Assistant itself: a small Jinja2 shim with the few HA functions the examples use
 (state_attr, states, utcnow, timedelta, as_timestamp, is_number). Home Assistant's own schema
@@ -10,6 +10,7 @@ Test location: the Domtoren in Utrecht (public landmark), neighbourhood BU034406
 import glob
 import json
 import os
+import subprocess
 import sys
 import urllib.request
 from datetime import datetime, timedelta, timezone
@@ -21,6 +22,7 @@ LAT, LON = 52.0907, 5.1214
 FAKE_STATES = {"sensor.buurtcode": "BU03440611"}
 SECRETS = {"knmi_api_key": os.environ.get("KNMI_API_KEY", "")}
 UA = "dutch-open-data-cookbook-check"
+ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 
 
 class Loader(yaml.SafeLoader):
@@ -72,7 +74,7 @@ def fetch(cfg):
 
 def main():
     fails = 0
-    for path in sorted(glob.glob(os.path.join(os.path.dirname(__file__), "..", "examples", "packages", "*.yaml"))):
+    for path in sorted(glob.glob(os.path.join(ROOT, "examples", "packages", "*.yaml"))):
         doc = yaml.load(open(path, encoding="utf-8"), Loader=Loader)
         for pkg in doc.values():
             for cfg in (pkg or {}).get("rest", []) if isinstance(pkg, dict) else []:
@@ -88,6 +90,24 @@ def main():
                         good = ok == "True" and val not in ("", "None")
                         fails += not good
                         print(f"{'OK  ' if good else 'FAIL'} {os.path.basename(path)} · {s['name']}: {val}")
+                except Exception as e:  # report and continue with the next example
+                    fails += 1
+                    print(f"FAIL {os.path.basename(path)}: {type(e).__name__}: {e}")
+            for cfg in (pkg or {}).get("command_line", []) if isinstance(pkg, dict) else []:
+                s = cfg["sensor"]
+                # Render the command like Home Assistant does and point /config/scripts/ to the examples
+                cmd = render(s["command"]).replace("/config/scripts/", os.path.join(ROOT, "examples", "scripts") + "/")
+                try:
+                    out = subprocess.run(["sh", "-c", cmd], capture_output=True, text=True,
+                                         timeout=s.get("command_timeout", 60)).stdout.strip()
+                    try:
+                        vj = json.loads(out)
+                    except ValueError:
+                        vj = None
+                    val = render(s["value_template"], value=out, value_json=vj) if out else ""
+                    good = val not in ("", "None")
+                    fails += not good
+                    print(f"{'OK  ' if good else 'FAIL'} {os.path.basename(path)} · {s['name']}: {val}")
                 except Exception as e:  # report and continue with the next example
                     fails += 1
                     print(f"FAIL {os.path.basename(path)}: {type(e).__name__}: {e}")
