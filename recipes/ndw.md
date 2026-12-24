@@ -6,7 +6,7 @@ The Nationaal Dataportaal Wegverkeer (NDW) publishes live traffic data, roadwork
 | --- | --- |
 | Endpoint | `https://opendata.ndw.nu/` (files such as `planningsfeed_brugopeningen.xml.gz`, `trafficspeed.xml.gz`, `charging_point_locations.geojson.gz`) |
 | Key | none |
-| Licence | NDW offers the data as open data for free reuse; NDW gives no guarantee on availability and use is at your own risk. The exact licence text for each file is in NDW's documentation (docs.ndw.nu). |
+| Licence | NDW offers the data as open data for free reuse, without a guarantee on availability; use is at your own risk. The NDW website itself is CC0 unless stated otherwise ([ndw.nu/copyright](https://www.ndw.nu/copyright)). The terms for the data files are on [docs.ndw.nu/algemeen/data-gebruiksvoorwaarden](https://docs.ndw.nu/algemeen/data-gebruiksvoorwaarden); read them before you republish data (that page was unreachable when we checked on 24 December 2026). |
 | Format | DATEX II v3 XML, gzip; some files GeoJSON |
 | Update frequency | live files every minute; planning feeds hours ahead |
 

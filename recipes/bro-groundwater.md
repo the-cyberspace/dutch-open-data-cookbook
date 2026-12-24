@@ -8,6 +8,7 @@ The Basisregistratie Ondergrond (BRO) holds all groundwater monitoring wells and
 | Key | none |
 | Licence | CC0 1.0 (BRO Grondwaterstandonderzoek in the Nationaal Georegister) |
 | Update frequency | depends on the well owner: daily or weekly, often with a delay of one to three weeks |
+| Checked | example fetched live on 24 December 2026 (HTTP 200, newest value 11 days old) |
 
 ## Example
 

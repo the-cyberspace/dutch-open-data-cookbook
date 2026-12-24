@@ -22,7 +22,7 @@ Every example reads your location from `zone.home`, so no address or coordinates
 | [RIVM Atlas Leefomgeving](recipes/rivm-atlas-leefomgeving.md) | RIVM | noise annoyance and more per neighbourhood | Public Domain Mark / CC0 |
 | [BRO groundwater](recipes/bro-groundwater.md) | BRO | groundwater level of a nearby well | CC0 1.0 |
 | [NDW](recipes/ndw.md) | NDW | bridge openings near you | open data, see recipe |
-| [Water boards](recipes/water-boards.md) | waterschappen | regional water levels (advice only) | often not stated |
+| [Water boards](recipes/water-boards.md) | waterschappen | regional water levels (advice only) | differs per dataset, see recipe |
 
 - [PITFALLS.md](PITFALLS.md): what applies to every source (polling, the 16 KB attribute limit, "no data is not zero", time zones, restore after restart).
 - [examples/packages](examples/packages): one Home Assistant package per source. Copy the file into your `packages` folder.

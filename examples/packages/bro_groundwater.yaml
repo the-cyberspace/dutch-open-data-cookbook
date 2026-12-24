@@ -1,6 +1,7 @@
 # BRO (Basisregistratie Ondergrond): latest groundwater level of a monitoring well
 # Recipe: recipes/bro-groundwater.md
-# The CSV has two columns: time in milliseconds since 1970 (UTC) and level in metres NAP.
+# The CSV starts with the time in milliseconds since 1970 (UTC), then the provisional level in metres NAP;
+# later columns hold reviewed and control values. The example reads the provisional level of the newest row.
 # Wells are measured weekly or daily, and the source often lags 1-3 weeks: poll every 6 hours.
 bro_groundwater_cookbook:
   command_line:
