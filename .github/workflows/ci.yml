@@ -44,7 +44,9 @@ jobs:
         shell: bash
         run: |
           docker run --rm -v "$PWD/cfg:/config" ghcr.io/home-assistant/home-assistant:stable \
-            python -m homeassistant --script check_config --config /config
+            python -m homeassistant --script check_config --config /config | tee check.log
+          # check_config exits 0 on a partial config: fail on any package or integration error
+          if grep -qE "Successful config \(partial\)|Setup of package .* failed|Invalid config|Integration error" check.log; then exit 1; fi
 
   live:
     name: Live sources

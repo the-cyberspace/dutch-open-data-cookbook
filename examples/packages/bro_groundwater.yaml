@@ -5,21 +5,20 @@
 # (about 0.3 MB instead of 1.1 MB for this well) and take the newest measurement from the WaterML XML.
 # Wells are measured hourly, daily or weekly, but the source often lags 1-3 weeks: polling every 12 hours is plenty.
 # The command uses busybox-compatible date/grep/sed, so it runs inside the Home Assistant container.
-bro_groundwater_cookbook:
-  command_line:
-    - sensor:
-        name: "Grondwaterstand peilbuis"
-        unique_id: cookbook_groundwater_level
-        unit_of_measurement: "m"
-        icon: mdi:water-well
-        # Example: a well in the centre of Utrecht. Replace GLD000000013687 with a well near you (see the recipe)
-        # Output of the command: "<time>,<level>", for example "2026-12-13T23:59:08+01:00,0.024"
-        command: >-
-          curl -sf --max-time 30
-          "https://publiek.broservices.nl/gm/gld/v1/objects/GLD000000013687?observationPeriodBeginDate=$(date -u -d @$(( $(date +%s) - 3024000 )) +%Y-%m-%d)&observationPeriodEndDate=$(date -u +%Y-%m-%d)"
-          | grep -o '<waterml:time>[^<]*</waterml:time><waterml:value uom="m">[^<]*'
-          | sed 's#<waterml:time>\([^<]*\)</waterml:time><waterml:value uom="m">#\1,#'
-          | sort | tail -n 1
-        scan_interval: 43200
-        command_timeout: 45
-        value_template: "{{ value.split(',')[1] | float(none) if ',' in value else none }}"
+command_line:
+  - sensor:
+      name: "Grondwaterstand peilbuis"
+      unique_id: cookbook_groundwater_level
+      unit_of_measurement: "m"
+      icon: mdi:water-well
+      # Example: a well in the centre of Utrecht. Replace GLD000000013687 with a well near you (see the recipe)
+      # Output of the command: "<time>,<level>", for example "2026-12-13T23:59:08+01:00,0.024"
+      command: >-
+        curl -sf --max-time 30
+        "https://publiek.broservices.nl/gm/gld/v1/objects/GLD000000013687?observationPeriodBeginDate=$(date -u -d @$(( $(date +%s) - 3024000 )) +%Y-%m-%d)&observationPeriodEndDate=$(date -u +%Y-%m-%d)"
+        | grep -o '<waterml:time>[^<]*</waterml:time><waterml:value uom="m">[^<]*'
+        | sed 's#<waterml:time>\([^<]*\)</waterml:time><waterml:value uom="m">#\1,#'
+        | sort | tail -n 1
+      scan_interval: 43200
+      command_timeout: 45
+      value_template: "{{ value.split(',')[1] | float(none) if ',' in value else none }}"

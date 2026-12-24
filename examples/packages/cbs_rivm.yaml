@@ -1,33 +1,32 @@
 # CBS StatLine and RIVM Atlas Leefomgeving: figures for your own neighbourhood
 # Recipes: recipes/cbs.md and recipes/rivm-atlas-leefomgeving.md
 # Needs sensor.buurtcode from pdok_bag.yaml. These tables change once a year: poll daily at most.
-cbs_rivm_cookbook:
-  rest:
-    # CBS 'Kerncijfers wijken en buurten 2024' (table 85984NED)
-    - resource_template: >-
-        https://opendata.cbs.nl/ODataApi/odata/85984NED/TypedDataSet?$filter=WijkenEnBuurten eq '{{ states('sensor.buurtcode') }}'&$select=AantalInwoners_5,GemiddeldeWOZWaardeVanWoningen_39
-      scan_interval: 86400
-      sensor:
-        - name: "Inwoners buurt"
-          unique_id: cookbook_neighbourhood_residents
-          icon: mdi:account-group
-          availability: >-
-            {{ states('sensor.buurtcode') not in ['unknown', 'unavailable']
-               and value_json is defined and value_json.value | default([]) | count > 0 }}
-          value_template: "{{ value_json.value[0].AantalInwoners_5 }}"
+rest:
+  # CBS 'Kerncijfers wijken en buurten 2024' (table 85984NED)
+  - resource_template: >-
+      https://opendata.cbs.nl/ODataApi/odata/85984NED/TypedDataSet?$filter=WijkenEnBuurten eq '{{ states('sensor.buurtcode') }}'&$select=AantalInwoners_5,GemiddeldeWOZWaardeVanWoningen_39
+    scan_interval: 86400
+    sensor:
+      - name: "Inwoners buurt"
+        unique_id: cookbook_neighbourhood_residents
+        icon: mdi:account-group
+        availability: >-
+          {{ states('sensor.buurtcode') not in ['unknown', 'unavailable']
+             and value_json is defined and value_json.value | default([]) | count > 0 }}
+        value_template: "{{ value_json.value[0].AantalInwoners_5 }}"
 
-    # RIVM: share of residents (%) seriously annoyed by road traffic noise (survey 2024)
-    - resource_template: >-
-        https://data.rivm.nl/geo/alo/wfs?service=WFS&version=2.0.0&request=GetFeature&outputFormat=application/json&typeNames=alo:rivm_20251201_geluidhinder_bu_weg_2024&count=1&propertyName=buurtcode,b_gel_weg,b_tevr_gr&CQL_FILTER=buurtcode%3D%27{{ states('sensor.buurtcode') }}%27
-      scan_interval: 86400
-      sensor:
-        - name: "Geluidhinder wegverkeer buurt"
-          unique_id: cookbook_neighbourhood_road_noise
-          unit_of_measurement: "%"
-          icon: mdi:car-side
-          # Negative numbers mean 'no data' or 'too few respondents'
-          availability: >-
-            {{ value_json is defined and value_json.features | default([]) | count > 0
-               and value_json.features[0].properties.b_gel_weg is number
-               and value_json.features[0].properties.b_gel_weg >= 0 }}
-          value_template: "{{ value_json.features[0].properties.b_gel_weg }}"
+  # RIVM: share of residents (%) seriously annoyed by road traffic noise (survey 2024)
+  - resource_template: >-
+      https://data.rivm.nl/geo/alo/wfs?service=WFS&version=2.0.0&request=GetFeature&outputFormat=application/json&typeNames=alo:rivm_20251201_geluidhinder_bu_weg_2024&count=1&propertyName=buurtcode,b_gel_weg,b_tevr_gr&CQL_FILTER=buurtcode%3D%27{{ states('sensor.buurtcode') }}%27
+    scan_interval: 86400
+    sensor:
+      - name: "Geluidhinder wegverkeer buurt"
+        unique_id: cookbook_neighbourhood_road_noise
+        unit_of_measurement: "%"
+        icon: mdi:car-side
+        # Negative numbers mean 'no data' or 'too few respondents'
+        availability: >-
+          {{ value_json is defined and value_json.features | default([]) | count > 0
+             and value_json.features[0].properties.b_gel_weg is number
+             and value_json.features[0].properties.b_gel_weg >= 0 }}
+        value_template: "{{ value_json.features[0].properties.b_gel_weg }}"

@@ -1,17 +1,16 @@
 # KNMI Data Platform: freshness of the 10-minute station observations
 # Recipe: recipes/knmi.md
 # Put your key in secrets.yaml as  knmi_api_key: "<key from developer.dataplatform.knmi.nl>"
-knmi_cookbook:
-  rest:
-    - resource: https://api.dataplatform.knmi.nl/open-data/v1/datasets/10-minute-in-situ-meteorological-observations/versions/1.0/files?maxKeys=1&orderBy=created&sorting=desc
-      headers:
-        Authorization: !secret knmi_api_key
-      # The anonymous key is shared by everyone (50 requests per minute in total): keep this slow
-      scan_interval: 1800
-      sensor:
-        - name: "KNMI laatste waarnemingsbestand"
-          unique_id: cookbook_knmi_latest_observation_file
-          device_class: timestamp
-          icon: mdi:weather-cloudy-clock
-          availability: "{{ value_json is defined and value_json.files | default([]) | count > 0 }}"
-          value_template: "{{ value_json.files[0].created }}"
+rest:
+  - resource: https://api.dataplatform.knmi.nl/open-data/v1/datasets/10-minute-in-situ-meteorological-observations/versions/1.0/files?maxKeys=1&orderBy=created&sorting=desc
+    headers:
+      Authorization: !secret knmi_api_key
+    # The anonymous key is shared by everyone (50 requests per minute in total): keep this slow
+    scan_interval: 1800
+    sensor:
+      - name: "KNMI laatste waarnemingsbestand"
+        unique_id: cookbook_knmi_latest_observation_file
+        device_class: timestamp
+        icon: mdi:weather-cloudy-clock
+        availability: "{{ value_json is defined and value_json.files | default([]) | count > 0 }}"
+        value_template: "{{ value_json.files[0].created }}"

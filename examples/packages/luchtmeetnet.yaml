@@ -1,22 +1,21 @@
 # Luchtmeetnet (RIVM and partners): air quality index (LKI) for your home location
 # Recipe: recipes/luchtmeetnet.md
 # No key needed; fair use is 100 requests per 5 minutes per client, so stay at 30 minutes or slower.
-luchtmeetnet_cookbook:
-  rest:
-    - resource_template: >-
-        https://api.luchtmeetnet.nl/open_api/concentrations?formula=LKI&latitude={{ state_attr('zone.home', 'latitude') }}&longitude={{ state_attr('zone.home', 'longitude') }}&start={{ (utcnow() - timedelta(hours=2)).strftime('%Y-%m-%dT%H:00:00Z') }}&end={{ (utcnow() + timedelta(hours=12)).strftime('%Y-%m-%dT%H:00:00Z') }}
-      scan_interval: 1800
-      sensor:
-        - name: "Luchtkwaliteitsindex"
-          unique_id: cookbook_air_quality_index
-          icon: mdi:air-filter
-          state_class: measurement
-          # The API answers with an empty list during outages: report unavailable, not 0
-          availability: >-
-            {{ value_json is defined and value_json.data is defined
-               and value_json.data | selectattr('value', 'number') | list | count > 0 }}
-          # The series contains model values for past AND future hours: take the newest past hour
-          value_template: >-
-            {% set rows = value_json.data | selectattr('value', 'number') | list %}
-            {% set past = rows | selectattr('timestamp_measured', 'le', utcnow().isoformat()) | list %}
-            {{ ((past | last).value if past else (rows | first).value) | round(1) }}
+rest:
+  - resource_template: >-
+      https://api.luchtmeetnet.nl/open_api/concentrations?formula=LKI&latitude={{ state_attr('zone.home', 'latitude') }}&longitude={{ state_attr('zone.home', 'longitude') }}&start={{ (utcnow() - timedelta(hours=2)).strftime('%Y-%m-%dT%H:00:00Z') }}&end={{ (utcnow() + timedelta(hours=12)).strftime('%Y-%m-%dT%H:00:00Z') }}
+    scan_interval: 1800
+    sensor:
+      - name: "Luchtkwaliteitsindex"
+        unique_id: cookbook_air_quality_index
+        icon: mdi:air-filter
+        state_class: measurement
+        # The API answers with an empty list during outages: report unavailable, not 0
+        availability: >-
+          {{ value_json is defined and value_json.data is defined
+             and value_json.data | selectattr('value', 'number') | list | count > 0 }}
+        # The series contains model values for past AND future hours: take the newest past hour
+        value_template: >-
+          {% set rows = value_json.data | selectattr('value', 'number') | list %}
+          {% set past = rows | selectattr('timestamp_measured', 'le', utcnow().isoformat()) | list %}
+          {{ ((past | last).value if past else (rows | first).value) | round(1) }}

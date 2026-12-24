@@ -76,7 +76,7 @@ def main():
     fails = 0
     for path in sorted(glob.glob(os.path.join(ROOT, "examples", "packages", "*.yaml"))):
         doc = yaml.load(open(path, encoding="utf-8"), Loader=Loader)
-        for pkg in doc.values():
+        for pkg in [doc]:  # one package per file (homeassistant: packages: !include_dir_named)
             for cfg in (pkg or {}).get("rest", []) if isinstance(pkg, dict) else []:
                 hdr = cfg.get("headers") or {}
                 if "Authorization" in hdr and not hdr["Authorization"]:
